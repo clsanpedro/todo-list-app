@@ -25,10 +25,9 @@ function loadFromStorage() {
 		if (!raw) return;
 		const parsed = JSON.parse(raw);
 		if (Array.isArray(parsed.tareas)) {
-			// normaliza tipos por si hay herencias antiguas
 			state.tareas = parsed.tareas.map((t) => ({
 				...t,
-				completed: Boolean(t.completed), // fuerza boolean
+				completed: Boolean(t.completed),
 			}));
 		}
 		if (parsed.filtro) state.filtro = String(parsed.filtro).trim();
@@ -178,7 +177,6 @@ lista.addEventListener('click', (e) => {
 	const id = item.dataset.id;
 
 	if (e.target.matches('.checkmark')) {
-		// fallback si el usuario pulsa justo el cuadradito visual
 		const chk = item.querySelector('.chk');
 		chk.checked = !chk.checked;
 		toggleTarea(id);

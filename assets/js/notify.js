@@ -1,4 +1,3 @@
-// assets/js/notify.js
 let toasterEl;
 
 function ensureToaster(position = 'bottom-right') {
@@ -55,7 +54,6 @@ export function notify(opts = {}) {
 		right.appendChild(btn);
 	}
 
-	// Botón cerrar (X)
 	const close = document.createElement('button');
 	close.className = 'btn';
 	close.type = 'button';
@@ -82,7 +80,6 @@ export function notify(opts = {}) {
 	return { dismiss };
 }
 
-// Azúcar sintáctico
 export const toast = {
 	success: (message, opts = {}) =>
 		notify({ message, type: 'success', ...opts }),

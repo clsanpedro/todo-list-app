@@ -229,7 +229,7 @@ body {
 /* ——— Toaster ——— */
 .toaster {
 	position: fixed;
-	inset: auto 16px 16px auto; /* bottom-right por defecto */
+	inset: auto 16px 16px auto;
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -309,7 +309,6 @@ body {
 
 /* Animaciones para entrada y salida de tareas */
 
-/* Respeta accesibilidad: sin animaciones si el usuario lo pide */
 @media (prefers-reduced-motion: reduce) {
 	* {
 		animation: none !important;
