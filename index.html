@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ToDo List App 🧩</title>
+		<link rel="stylesheet" href="assets/css/style.css" />
+	</head>
+	<body>
+		<main class="app">
+			<header class="header">
+				<h1>ToDo List App</h1>
+				<p class="muted">ToDo con algo de localstorage</p>
+			</header>
+			<section class="controls">
+				<form id="form-nueva-tarea" autocomplete="off">
+					<input id="input-tarea" type="text" placeholder="Escribe una tarea " />
+					<button type="submit">Agregar</button>
+				</form>
+
+				<div class="toolbar">
+					<div class="filter" role="group" aria-label="filtros">
+						<button data-filter="all" class="link active">Todas</button>
+						<button data-filter="active" class="link">Activas</button>
+						<button data-filter="completed" class="link">Completadas</button>
+					</div>
+					<input id="input-buscar" type="search" placeholder="Buscar..." />
+				</div>
+			</section>
+
+			<section class="list">
+				<ul id="lista-tareas" aria-live="polite"></ul>
+			</section>
+
+			<footer class="footer">
+				<span id="contador">0 tareas</span>
+				<button id="btn-borrar-tareas-completadas" class="link">
+					Borrar Completadas
+				</button>
+				<button id="btn-reset" class="link danger">Reset</button>
+			</footer>
+		</main>
+
+		<template id="tpl-tarea">
+			<li class="item" data-id="">
+				<label class="checkbox">
+					<input type="checkbox" class="chk" />
+					<span class="checkmark"></span>
+				</label>
+
+				<span class="title" contenteditable="false"></span>
+
+				<div class="actions">
+					<button class="btn edit" title="Editar">✏️</button>
+					<button class="btn delete" title="Eliminar">🗑️</button>
+				</div>
+			</li>
+		</template>
+
+		<script type="module" src="assets/js/main.js"></script>
+	</body>
+</html>
